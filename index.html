@@ -2,11 +2,464 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
-  <title>My Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8fa">
+  <meta name="description" content="โปรไฟล์ส่วนตัวของเอกภพ — ประวัติ การศึกษา และช่องทางติดต่อ">
+  <title>เอกภพ — โปรไฟล์ส่วนตัว</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #36272d;
+      --muted: #796c71;
+      --rose: #a64e69;
+      --rose-dark: #84364f;
+      --rose-soft: #f7e9ed;
+      --rose-pale: #fff8fa;
+      --line: #eadde1;
+      --white: #fff;
+      --shadow: 0 22px 70px rgb(87 42 57 / 9%);
+      font-family: "Sarabun", sans-serif;
+      color: var(--ink);
+      background: var(--rose-pale);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; background: var(--rose-pale); }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid #c46c86;
+      outline-offset: 3px;
+    }
+    .wrap { width: min(100% - 48px, 1060px); margin-inline: auto; }
+    .topbar { height: 82px; display: flex; align-items: center; border-bottom: 1px solid rgb(234 221 225 / 75%); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; font-weight: 700; letter-spacing: .02em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%;
+      color: var(--white); background: var(--rose); font-family: "Playfair Display", serif; font-size: 15px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 14px; }
+    .nav-links a { text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--rose-dark); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 76px; align-items: center; padding-block: 74px 76px; }
+    .eyebrow { margin: 0 0 17px; color: var(--rose); font-size: 13px; font-weight: 600; letter-spacing: .14em; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 14px; font-family: "Playfair Display", "Sarabun", serif; font-size: clamp(42px, 6vw, 66px); font-weight: 600; letter-spacing: -.035em; line-height: 1.12; }
+    .role { margin-bottom: 19px; color: var(--rose-dark); font-size: 18px; font-weight: 500; }
+    .intro { max-width: 530px; margin-bottom: 28px; color: var(--muted); font-size: 16px; line-height: 1.9; }
+    .profile-status:not(:empty) { margin: -17px 0 18px; color: var(--rose-dark); font-size: 13px; line-height: 1.6; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 9px 20px; margin-bottom: 29px; color: var(--muted); font-size: 14px; }
+    .meta-item { display: inline-flex; align-items: center; gap: 8px; }
+    .meta-item svg { width: 16px; height: 16px; color: var(--rose); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 0 19px; border: 1px solid transparent; border-radius: 8px; cursor: pointer;
+      text-decoration: none; font-size: 14px; font-weight: 600; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button svg { width: 17px; height: 17px; }
+    .button-primary { color: var(--white); background: var(--rose); }
+    .button-primary:hover { background: var(--rose-dark); }
+    .button-secondary { border-color: var(--line); color: var(--ink); background: var(--white); }
+    .button-secondary:hover { border-color: #d3a9b5; color: var(--rose-dark); }
+    .portrait-wrap { position: relative; width: min(100%, 310px); justify-self: center; }
+    .portrait-frame { position: relative; z-index: 1; overflow: hidden; aspect-ratio: 4 / 5; border: 8px solid var(--white); border-radius: 160px 160px 18px 18px; background: #e8cdd5; box-shadow: var(--shadow); }
+    .portrait-frame img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 36%; }
+    .portrait-fallback { display: none; width: 100%; height: 100%; place-items: center; color: var(--rose-dark); font-family: "Playfair Display", serif; font-size: 72px; }
+    .portrait-wrap::before { position: absolute; top: 21px; right: -20px; width: 100%; height: 100%; border: 1px solid #e8cbd3; border-radius: 160px 160px 18px 18px; content: ""; }
+    .portrait-note { position: absolute; z-index: 2; right: -18px; bottom: 20px; padding: 10px 14px; border-radius: 7px; color: var(--rose-dark); background: var(--white); box-shadow: 0 8px 26px rgb(87 42 57 / 10%); font-size: 12px; }
+    .section { padding-block: 57px; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 27px; }
+    .section-kicker { margin-bottom: 8px; color: var(--rose); font-size: 12px; font-weight: 600; letter-spacing: .16em; }
+    h2 { margin-bottom: 0; font-family: "Playfair Display", "Sarabun", serif; font-size: 32px; font-weight: 600; }
+    .section-copy { max-width: 720px; margin-bottom: 0; color: var(--muted); font-size: 16px; line-height: 1.95; }
+    .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .detail-card { min-height: 150px; padding: 23px 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+    .detail-card h3 { margin-bottom: 8px; color: var(--rose-dark); font-size: 15px; font-weight: 600; }
+    .detail-card p { margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 30px; border: 1px solid #eddbe1; border-radius: 14px; background: linear-gradient(115deg, #f8eaee, #fff); }
+    .contact-panel p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+    .contact-panel h2 { font-size: 28px; }
+    .contact-link { color: var(--rose-dark); font-size: 15px; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    footer { padding-block: 25px 34px; color: var(--muted); font-size: 12px; text-align: center; }
+    .demo-note { margin: 14px auto 0; max-width: 680px; color: #806b73; line-height: 1.7; }
+    dialog { width: min(100% - 32px, 480px); max-height: min(88dvh, 760px); padding: 0; overflow: auto; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); background: var(--white); box-shadow: 0 24px 80px rgb(43 24 31 / 22%); }
+    dialog::backdrop { background: rgb(37 25 30 / 52%); backdrop-filter: blur(2px); }
+    .dialog-inner { padding: 26px; }
+    .dialog-head { display: flex; align-items: start; justify-content: space-between; gap: 18px; margin-bottom: 21px; }
+    .dialog-head h2 { font-size: 25px; }
+    .dialog-head p { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .close-button { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); background: var(--white); cursor: pointer; }
+    .close-button svg { width: 18px; height: 18px; }
+    .field { display: grid; gap: 6px; margin-bottom: 15px; }
+    .field label { font-size: 13px; font-weight: 600; }
+    .field input, .field textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #d9cbd0; border-radius: 7px; color: var(--ink); background: #fffdfd; }
+    .field textarea { min-height: 100px; resize: vertical; line-height: 1.7; }
+    .field input:focus, .field textarea:focus { border-color: var(--rose); }
+    .field-hint { color: var(--muted); font-size: 12px; }
+    .dialog-actions { display: flex; justify-content: end; gap: 10px; margin-top: 21px; }
+    .qr-area { min-height: 230px; display: grid; place-items: center; margin: 20px 0; border: 1px dashed #dfc5cd; border-radius: 12px; background: var(--rose-pale); }
+    #qr-code { min-height: 200px; display: grid; place-items: center; padding: 12px; }
+    #qr-code canvas, #qr-code img { max-width: 100%; height: auto !important; }
+    .qr-error { max-width: 280px; padding: 18px; color: #743248; font-size: 14px; line-height: 1.7; text-align: center; }
+    .share-url { display: block; width: 100%; min-height: 42px; padding: 10px; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); background: #fffafb; font-size: 12px; }
+    .status { min-height: 22px; margin: 11px 0 0; color: var(--rose-dark); font-size: 13px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .topbar { height: 70px; }
+      .nav-links { gap: 16px; font-size: 13px; }
+      .nav-links a:nth-child(2) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 34px; padding-block: 48px 55px; }
+      .hero-copy { order: 1; }
+      .portrait-wrap { width: min(67%, 250px); }
+      .portrait-wrap::before { right: -13px; top: 14px; }
+      .portrait-note { right: -14px; bottom: 14px; }
+      .section { padding-block: 43px; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 32px, 440px); }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 12px; }
+      .brand { gap: 8px; font-size: 14px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .hero { padding-top: 36px; }
+      h1 { font-size: 46px; }
+      .intro { font-size: 15px; }
+      .details-grid { grid-template-columns: 1fr; gap: 12px; }
+      .detail-card { min-height: auto; padding: 19px; }
+      .contact-panel { align-items: start; flex-direction: column; padding: 22px; }
+      .contact-panel .button { width: 100%; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .dialog-inner { padding: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
 </head>
 <body>
-  <h1>สวัสดีครับ ผมชื่อ ...</h1>
-  <p>ยินดีต้อนรับสู่เว็บไซต์ส่วนตัวของผม</p>
-  <a href="https://github.com/username">GitHub ของฉัน</a>
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="เมนูหลัก">
+      <a class="brand" href="#" aria-label="เอกภพ กลับไปด้านบน">
+        <span class="brand-mark" aria-hidden="true">EP</span>
+        <span>โปรไฟล์ส่วนตัว</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">เกี่ยวกับ</a>
+        <a href="#background">ประวัติ</a>
+        <a href="#contact">ติดต่อ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="profile-name">
+      <div class="hero-copy">
+        <p class="eyebrow">PERSONAL PROFILE</p>
+        <h1 id="profile-name" data-profile="name">เอกภพ</h1>
+        <p class="role" data-profile="role">นักพัฒนาเว็บไซต์</p>
+        <p class="intro" data-profile="bio">ยินดีที่ได้รู้จักครับ ผมสนใจการสร้างสรรค์ประสบการณ์ดิจิทัลที่ใช้งานง่าย ใส่ใจในรายละเอียด และช่วยแก้ปัญหาให้ผู้คนได้จริง</p>
+        <p class="profile-status" id="profile-status" role="status" aria-live="polite"></p>
+        <div class="hero-meta">
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span data-profile="location">กรุงเทพมหานคร</span>
+          </span>
+          <a class="meta-item" id="email-link" href="mailto:hello@example.com" style="text-decoration:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span data-profile="email">hello@example.com</span>
+          </a>
+        </div>
+        <div class="actions">
+          <button class="button button-primary" id="share-open" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zm4 0h2v2h-2zm-4 4h2v2h-2zm4 0h2v2h-2z"/></svg>
+            แชร์โปรไฟล์ด้วย QR
+          </button>
+          <button class="button button-secondary" id="edit-open" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 5 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg>
+            แก้ไขโปรไฟล์
+          </button>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <div class="portrait-frame">
+          <img id="portrait" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="ภาพตัวอย่างบุคคลสำหรับโปรไฟล์" width="800" height="1000">
+          <div class="portrait-fallback" id="portrait-fallback" aria-hidden="true">EP</div>
+        </div>
+        <span class="portrait-note">โปรไฟล์ส่วนตัว · 2026</span>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">A LITTLE ABOUT ME</p>
+          <h2 id="about-title">เกี่ยวกับผม</h2>
+        </div>
+      </div>
+      <p class="section-copy" data-profile="about">ผมเชื่อว่าเว็บไซต์ที่ดีควรดูเรียบง่าย ใช้งานสะดวก และสื่อสารได้ชัดเจน ปัจจุบันกำลังพัฒนาทักษะด้านเทคโนโลยีและออกแบบผลงานที่มีประโยชน์ พร้อมเรียนรู้สิ่งใหม่และเปิดรับโอกาสในการทำงานร่วมกัน</p>
+    </section>
+
+    <section class="section" id="background" aria-labelledby="background-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">BACKGROUND</p>
+          <h2 id="background-title">ประวัติและข้อมูล</h2>
+        </div>
+      </div>
+      <div class="details-grid">
+        <article class="detail-card">
+          <h3>การศึกษา</h3>
+          <p data-profile="education">เพิ่มสถาบันการศึกษา สาขาวิชา และปีที่สำเร็จการศึกษา</p>
+        </article>
+        <article class="detail-card">
+          <h3>ประสบการณ์</h3>
+          <p data-profile="experience">เพิ่มประสบการณ์ทำงาน ผลงาน หรือกิจกรรมที่ต้องการแนะนำ</p>
+        </article>
+        <article class="detail-card">
+          <h3>ทักษะและความสนใจ</h3>
+          <p data-profile="skills">การพัฒนาเว็บไซต์ · การออกแบบ UI · การเรียนรู้เทคโนโลยีใหม่</p>
+        </article>
+        <article class="detail-card">
+          <h3>เป้าหมาย</h3>
+          <p>สร้างสรรค์ผลงานที่มีคุณภาพ และเติบโตไปพร้อมกับทีมที่ให้ความสำคัญกับการเรียนรู้</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div>
+          <p class="section-kicker">GET IN TOUCH</p>
+          <h2 id="contact-title">พูดคุยหรือร่วมงานกัน</h2>
+          <p>ติดต่อได้ทางอีเมล ยินดีพูดคุยและแลกเปลี่ยนความคิดเห็นครับ</p>
+        </div>
+        <a class="button button-primary" id="contact-email" href="mailto:hello@example.com">
+          <span data-profile="email">hello@example.com</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 เอกภพ · โปรไฟล์ส่วนตัว</span>
+    <p class="demo-note">เดโมนี้เก็บข้อมูลที่แก้ไขไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ลิงก์และ QR ที่สร้างจะมีข้อมูลโปรไฟล์ชุดที่แชร์อยู่ในตัวลิงก์ โปรดหลีกเลี่ยงข้อมูลส่วนตัวหรือข้อมูลที่ไม่ต้องการเผยแพร่</p>
+  </footer>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form class="dialog-inner" id="profile-form">
+      <div class="dialog-head">
+        <div>
+          <h2 id="edit-title">แก้ไขโปรไฟล์</h2>
+          <p>บันทึกไว้บนอุปกรณ์นี้ และแชร์ข้อมูลชุดปัจจุบันผ่าน QR ได้</p>
+        </div>
+        <button class="close-button" type="button" data-close="edit-dialog" aria-label="ปิดหน้าต่างแก้ไข">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="field"><label for="field-name">ชื่อที่แสดง</label><input id="field-name" name="name" maxlength="80" required></div>
+      <div class="field"><label for="field-role">ตำแหน่งหรือคำแนะนำตัว</label><input id="field-role" name="role" maxlength="100" required></div>
+      <div class="field"><label for="field-location">ที่อยู่หรือจังหวัด</label><input id="field-location" name="location" maxlength="100"></div>
+      <div class="field"><label for="field-email">อีเมล</label><input id="field-email" name="email" type="email" maxlength="120"></div>
+      <div class="field"><label for="field-bio">แนะนำตัวสั้น ๆ</label><textarea id="field-bio" name="bio" maxlength="500" required></textarea></div>
+      <div class="field"><label for="field-about">เกี่ยวกับผม</label><textarea id="field-about" name="about" maxlength="800"></textarea></div>
+      <div class="field"><label for="field-education">การศึกษา</label><textarea id="field-education" name="education" maxlength="300"></textarea></div>
+      <div class="field"><label for="field-experience">ประสบการณ์</label><textarea id="field-experience" name="experience" maxlength="300"></textarea></div>
+      <div class="field"><label for="field-skills">ทักษะและความสนใจ</label><textarea id="field-skills" name="skills" maxlength="300"></textarea></div>
+      <p class="status" id="edit-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" type="button" data-close="edit-dialog">ยกเลิก</button>
+        <button class="button button-primary" type="submit">บันทึกข้อมูล</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h2 id="share-title">แชร์โปรไฟล์</h2>
+          <p>สแกน QR หรือคัดลอกลิงก์เพื่อเปิดโปรไฟล์ชุดนี้</p>
+        </div>
+        <button class="close-button" type="button" data-close="share-dialog" aria-label="ปิดหน้าต่างแชร์">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="qr-area"><div id="qr-code" role="img" aria-label="QR Code สำหรับเปิดโปรไฟล์"></div></div>
+      <label class="field" for="share-url"><span>ลิงก์โปรไฟล์</span><input class="share-url" id="share-url" readonly></label>
+      <p class="status" id="share-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="download-qr" type="button">ดาวน์โหลด QR</button>
+        <button class="button button-primary" id="copy-link" type="button">คัดลอกลิงก์</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const defaults = {
+      name: "เอกภพ",
+      role: "นักพัฒนาเว็บไซต์",
+      location: "กรุงเทพมหานคร",
+      email: "hello@example.com",
+      bio: "ยินดีที่ได้รู้จักครับ ผมสนใจการสร้างสรรค์ประสบการณ์ดิจิทัลที่ใช้งานง่าย ใส่ใจในรายละเอียด และช่วยแก้ปัญหาให้ผู้คนได้จริง",
+      about: "ผมเชื่อว่าเว็บไซต์ที่ดีควรดูเรียบง่าย ใช้งานสะดวก และสื่อสารได้ชัดเจน ปัจจุบันกำลังพัฒนาทักษะด้านเทคโนโลยีและออกแบบผลงานที่มีประโยชน์ พร้อมเรียนรู้สิ่งใหม่และเปิดรับโอกาสในการทำงานร่วมกัน",
+      education: "เพิ่มสถาบันการศึกษา สาขาวิชา และปีที่สำเร็จการศึกษา",
+      experience: "เพิ่มประสบการณ์ทำงาน ผลงาน หรือกิจกรรมที่ต้องการแนะนำ",
+      skills: "การพัฒนาเว็บไซต์ · การออกแบบ UI · การเรียนรู้เทคโนโลยีใหม่"
+    };
+    const profileKeys = Object.keys(defaults);
+    const storageKey = "ekkapop-profile-demo";
+    let profile = { ...defaults };
+
+    function cleanProfile(candidate) {
+      if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) {
+        throw new Error("รูปแบบข้อมูลโปรไฟล์ไม่ถูกต้อง");
+      }
+      return Object.fromEntries(profileKeys.map((key) => {
+        const value = candidate[key];
+        if (value !== undefined && typeof value !== "string") {
+          throw new Error("ข้อมูลโปรไฟล์มีรูปแบบไม่ถูกต้อง");
+        }
+        return [key, typeof value === "string" ? value.slice(0, key === "about" ? 800 : 500) : defaults[key]];
+      }));
+    }
+
+    function decodeProfile(value) {
+      const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
+      const binary = atob(base64 + "=".repeat((4 - base64.length % 4) % 4));
+      const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function encodeProfile(value) {
+      const bytes = new TextEncoder().encode(JSON.stringify(value));
+      let binary = "";
+      bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    }
+
+    function readProfile() {
+      const sharedValue = new URLSearchParams(location.hash.slice(1)).get("p");
+      if (sharedValue) {
+        try {
+          return cleanProfile(decodeProfile(sharedValue));
+        } catch (error) {
+          document.getElementById("profile-status").textContent = `เปิดข้อมูลจากลิงก์ไม่ได้: ${error.message}`;
+        }
+      }
+      try {
+        const savedValue = localStorage.getItem(storageKey);
+        return savedValue ? cleanProfile(JSON.parse(savedValue)) : { ...defaults };
+      } catch (error) {
+        document.getElementById("profile-status").textContent = `อ่านข้อมูลที่บันทึกไว้ไม่ได้: ${error.message}`;
+        return { ...defaults };
+      }
+    }
+
+    function renderProfile() {
+      document.querySelectorAll("[data-profile]").forEach((element) => {
+        element.textContent = profile[element.dataset.profile];
+      });
+      document.title = `${profile.name} — โปรไฟล์ส่วนตัว`;
+      document.getElementById("email-link").href = profile.email ? `mailto:${profile.email}` : "#contact";
+      document.getElementById("contact-email").href = profile.email ? `mailto:${profile.email}` : "#contact";
+    }
+
+    function openShareDialog() {
+      const url = new URL(location.href);
+      url.hash = new URLSearchParams({ p: encodeProfile(profile) }).toString();
+      const link = url.href;
+      document.getElementById("share-url").value = link;
+      document.getElementById("share-status").textContent = "";
+      const qr = document.getElementById("qr-code");
+      qr.replaceChildren();
+      if (typeof QRCode === "undefined") {
+        qr.innerHTML = '<p class="qr-error">โหลดตัวสร้าง QR ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองเปิดหน้านี้ใหม่</p>';
+        document.getElementById("share-status").textContent = "ยังสร้าง QR ไม่ได้ แต่สามารถคัดลอกลิงก์ด้านล่างได้";
+      } else {
+        try {
+          new QRCode(qr, { text: link, width: 190, height: 190, colorDark: "#36272d", colorLight: "#fff8fa", correctLevel: QRCode.CorrectLevel.M });
+        } catch (error) {
+          qr.innerHTML = '<p class="qr-error">สร้าง QR ไม่สำเร็จ กรุณาลองแก้ไขข้อมูลให้สั้นลง หรือลองใหม่อีกครั้ง</p>';
+          document.getElementById("share-status").textContent = `สร้าง QR ไม่สำเร็จ: ${error.message}`;
+        }
+      }
+      document.getElementById("share-dialog").showModal();
+    }
+
+    profile = readProfile();
+    renderProfile();
+
+    const editDialog = document.getElementById("edit-dialog");
+    const profileForm = document.getElementById("profile-form");
+    document.getElementById("edit-open").addEventListener("click", () => {
+      profileKeys.forEach((key) => { profileForm.elements.namedItem(key).value = profile[key]; });
+      document.getElementById("edit-status").textContent = "";
+      editDialog.showModal();
+    });
+    document.getElementById("share-open").addEventListener("click", openShareDialog);
+    document.querySelectorAll("[data-close]").forEach((button) => {
+      button.addEventListener("click", () => document.getElementById(button.dataset.close).close());
+    });
+    document.querySelectorAll("dialog").forEach((dialog) => {
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+    profileForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(profileForm);
+      const updatedProfile = Object.fromEntries(profileKeys.map((key) => [key, String(formData.get(key) || "").trim()]));
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(updatedProfile));
+        profile = updatedProfile;
+        renderProfile();
+        editDialog.close();
+      } catch (error) {
+        document.getElementById("edit-status").textContent = `บันทึกข้อมูลไม่สำเร็จ: ${error.message}`;
+      }
+    });
+    document.getElementById("copy-link").addEventListener("click", async () => {
+      const linkField = document.getElementById("share-url");
+      const status = document.getElementById("share-status");
+      try {
+        await navigator.clipboard.writeText(linkField.value);
+        status.textContent = "คัดลอกลิงก์แล้ว";
+      } catch (error) {
+        linkField.focus();
+        linkField.select();
+        status.textContent = "คัดลอกอัตโนมัติไม่ได้ เลือกลิงก์แล้วกดคัดลอกได้เลย";
+      }
+    });
+    document.getElementById("download-qr").addEventListener("click", () => {
+      const canvas = document.querySelector("#qr-code canvas");
+      const image = document.querySelector("#qr-code img");
+      const source = canvas || image;
+      const status = document.getElementById("share-status");
+      if (!source) {
+        status.textContent = "ยังไม่มี QR ให้ดาวน์โหลด กรุณาลองเปิดหน้าต่างแชร์ใหม่";
+        return;
+      }
+      const link = document.createElement("a");
+      link.download = "ekkapop-profile-qr.png";
+      link.href = canvas ? canvas.toDataURL("image/png") : image.src;
+      link.click();
+      status.textContent = "ดาวน์โหลด QR แล้ว";
+    });
+    document.getElementById("portrait").addEventListener("error", (event) => {
+      event.currentTarget.style.display = "none";
+      document.getElementById("portrait-fallback").style.display = "grid";
+    });
+  </script>
 </body>
 </html>
